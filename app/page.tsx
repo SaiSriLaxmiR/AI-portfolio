@@ -105,7 +105,7 @@ const labs = [
   ["Satellite SST Modeling", "Spatiotemporal reconstruction of satellite-derived sea-surface temperature.", "https://github.com/SaiSriLaxmiR/Spatiotemporal-Modeling-and-Interpolation-of-Satellite-Derived-Sea-Surface-Temperature"],
 ];
 
-const skills = [
+const skills: Array<[string, number, number, string]> = [
   ["Python", 16, 24, "Core language across ML, data, APIs and experimentation."],
   ["PyTorch", 33, 12, "Deep learning and multimodal modeling."],
   ["RAG", 72, 15, "Retrieval-grounded assistants and recommendation workflows."],
@@ -134,7 +134,7 @@ function SemanticGraph() {
     <div className="semantic-head"><b>semantic_map.ai</b><span>interactive profile graph</span></div>
     <div className="graph">
       {edges.map((e,i)=>{const [x1,y1,x2,y2]=e; const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy),angle=Math.atan2(dy,dx)*180/Math.PI; return <span key={i} className="edge" style={{left:`${x1}%`,top:`${y1}%`,width:`${len}%`,transform:`rotate(${angle}deg)`}} />})}
-      {nodes.map(([x,y,label,tone])=><motion.span key={label} className={`node ${tone==='core'?'core':''}`} data-tone={tone==='core'?undefined:tone} style={{left:`${x}%`,top:`${y}%`}} initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}} transition={{delay:.08**x/10}}>{tabel}</motion.span>)}
+      {nodes.map(([x,y,label,tone])=><motion.span key={label} className={`node ${tone==='core'?'core':''}`} data-tone={tone==='core'?undefined:tone} style={{left:`${x}%`,top:`${y}%`}} initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}} transition={{ delay: 0.08 * x / 10 }}>{label}</motion.span>)}
     </div>
   </div>
 }
@@ -157,9 +157,26 @@ export default function Home() {
 
     <section id="research" className="section alt"><div className="container"><div className="section-heading"><div><div className="eyebrow">Research</div><h2>Robustness, retrieval and multimodal intelligence.</h2></div><p className="section-sub">My research focuses on signals that remain useful under perturbation — across language, retrieval, geospatial data and interactive agents.</p></div><div className="research-grid"><article className="research-card"><div className="eyebrow">Robust NLP</div><h3>Structural–Semantic Intervention Learning</h3><p>Code-mixed toxicity detection designed to reduce dependence on brittle lexical cues and improve counterfactual robustness.</p><div className="research-result"><div><strong>+21.7%</strong><span>counterfactual-family accuracy</span></div><div><strong>−17.2%</strong><span>structural sensitivity</span></div></div></article><article className="research-card"><div className="eyebrow">Agentic RAG</div><h3>Dynamic multi-hop retrieval</h3><p>Token-efficient retrieval architecture for financial queries with cross-model evaluation and controlled baselines.</p><div className="research-result"><div><strong>+39%</strong><span>vs baseline systems</span></div><div><strong>2%</strong><span>performance variance across LLMs</span></div></div></article><article className="research-card"><div className="eyebrow">Spatiotemporal ML</div><h3>Satellite time-series reconstruction</h3><p>Geospatial modeling and reproducible preprocessing for large environmental datasets using Xarray and NetCDF.</p><div className="research-result"><div><strong>−20%</strong><span>RMSE vs prior baseline</span></div></div></article></div></div></section>
 
-    <section id="projects" className="section"><div className="container"><div className="section-heading"><div><div className="eyebrow">Selected projects</div><h2>Built across the AI stack.</h2></div><div className="filter-row">{categories.map(c=><button key={c} className={`filter ${filter===c?'active':''}`} onClick={()=>setFilter(c)}>{c}</button>)}</div></div><div className="projects">{filtered.map((p,i)=><motion.article key={p.name} className="project" layout initial={{opacity:0,scale:.98}} animate={{opacity:1,scale:1}} transition={{delay:i*.03}}><div className="project-top"><div><h3>{p.name}</h3><div className="tags">{p.tags.map(t=><span className="tag" key={t}>{t}</span>)}</div></div><a className="project-link" href={p.href} target="_blank">GitHub <ArrowUpRight size={13} style={{display:'inline'}}/></a></div><p>{p.description}</p><div className="metric">{p.metric}</div></motion.article>)}</div></div></section>
+    <section id="projects" className="section"><div className="container"><div className="section-heading"><div><div className="eyebrow">Selected projects</div><h2>Built across the AI stack.</h2></div><div className="filter-row">{categories.map((c) => (
+      <button
+        key={c}
+        className={"filter " + (filter === c ? "active" : "")}
+        onClick={() => setFilter(c)}
+      >
+        {c}
+      </button>
+    ))}</div></div><div className="projects">{filtered.map((p,i)=><motion.article key={p.name} className="project" layout initial={{opacity:0,scale:.98}} animate={{opacity:1,scale:1}} transition={{delay:i*.03}}><div className="project-top"><div><h3>{p.name}</h3><div className="tags">{p.tags.map(t=><span className="tag" key={t}>{t}</span>)}</div></div><a className="project-link" href={p.href} target="_blank">GitHub <ArrowUpRight size={13} style={{display:'inline'}}/></a></div><p>{p.description}</p><div className="metric">{p.metric}</div></motion.article>)}</div></div></section>
 
-    <section id="skills" className="section alt"><div className="container"><div className="section-heading"><div><div className="eyebrow">Skill graph</div><h2>From data to deployed intelligence.</h2></div><p className="section-sub">The portfolio is intentionally cross-functional: model development, retrieval, agent systems, cloud infrastructure and evaluation.</p></div><div className="skills-wrap"><div className="skills-copy"><h3>Technical toolkit</h3><div className="skill-groups"><div className="skill-group"><b>Programming & Data</b><div className="skill-list">{["Python","SQL","C/C++","Pandas","NumPy","PostgreSQL","Xarray"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div><div className="skill-group"><b>AI / ML</b><div className="skill-list">{["PyTorch","scikit-learn","XGBoost","LLMs","RAG","Agentic AI","Time Series","Model Evaluation"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div><div className="skill-group"><b>Systems & Cloud</b><div className="skill-list">{["Azure","AWS","GCP","Docker","FastAPI","Git","LangGraph","FAISS"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div></div></div><div className="skill-map"><div className="skill-cloud"><div className="skill-orbit">Applied AI</div>{skills.map(([n,x,y])=><button key={n as string} className={`skill-chip ${activeSkill===n?'active':'g}`} style={{left:`${x}%`,top:`${y}%`}} onClick={()=>setActiveSkill(n as string)}>{n}</button>)}<div className="skill-caption"><b>{activeSkill}</b> — {activeDesc}</div></div></div></div></div></section>
+    <section id="skills" className="section alt"><div className="container"><div className="section-heading"><div><div className="eyebrow">Skill graph</div><h2>From data to deployed intelligence.</h2></div><p className="section-sub">The portfolio is intentionally cross-functional: model development, retrieval, agent systems, cloud infrastructure and evaluation.</p></div><div className="skills-wrap"><div className="skills-copy"><h3>Technical toolkit</h3><div className="skill-groups"><div className="skill-group"><b>Programming & Data</b><div className="skill-list">{["Python","SQL","C/C++","Pandas","NumPy","PostgreSQL","Xarray"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div><div className="skill-group"><b>AI / ML</b><div className="skill-list">{["PyTorch","scikit-learn","XGBoost","LLMs","RAG","Agentic AI","Time Series","Model Evaluation"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div><div className="skill-group"><b>Systems & Cloud</b><div className="skill-list">{["Azure","AWS","GCP","Docker","FastAPI","Git","LangGraph","FAISS"].map(x=><span className="skill" key={x}>{x}</span>)}</div></div></div></div><div className="skill-map"><div className="skill-cloud"><div className="skill-orbit">Applied AI</div>{skills.map(([name, x, y]) => (
+  <button
+    key={name}
+    className={"skill-chip " + (activeSkill === name ? "active" : "g")}
+    style={{ left: x + "%", top: y + "%" }}
+    onClick={() => setActiveSkill(name)}
+  >
+    {name}
+  </button>
+))}<div className="skill-caption"><b>{activeSkill}</b> — {activeDesc}</div></div></div></div></div></section>
 
     <section className="section"><div className="container"><div className="section-heading"><div><div className="eyebrow">More builds</div><h2>Experiments, systems and open-source work.</h2></div><p className="section-sub">A wider view of my GitHub work across NLP, agents, multimodal learning and AI tooling.</p></div><div className="lab-grid">{labs.map(([n,d,u])=><a className="lab-item" href={u} target="_blank" key={n}><b>{n} ↗</b><span>{d}</span></a>)}</div></div></section>
 
