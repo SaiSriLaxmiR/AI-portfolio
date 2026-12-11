@@ -94,6 +94,34 @@ h1 { margin:18px 0 20px; font-size:clamp(46px, 6vw, 82px); line-height:.98; lett
 .hero-actions { margin-top:30px; display:flex; flex-wrap:wrap; gap:10px; }
 .hero-note { margin-top:16px; font-size:13px; color:#8190a7; }
 
+.hero-visual { display:grid; gap:16px; align-items:start; }
+.profile-card {
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(16,33,58,.9),rgba(8,20,37,.94));
+  box-shadow:0 30px 90px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.05);
+  padding:10px;
+}
+.profile-photo {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:20px;
+}
+.profile-caption {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding:12px 6px 3px;
+  color:#e7eef8;
+  font-size:12px;
+}
+.profile-caption span:last-child { color:#8fa4bd; text-align:right; }
+.hero-visual .graph { height:245px; }
+
 .semantic-card {
   background:linear-gradient(145deg,rgba(16,33,58,.88),rgba(8,20,37,.9));
   border:1px solid rgba(255,255,255,.11); border-radius:28px; padding:22px;
