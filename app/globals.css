@@ -108,7 +108,9 @@ h1 { margin:18px 0 20px; font-size:clamp(46px, 6vw, 82px); line-height:.98; lett
   width:100%;
   height:auto;
   object-fit:contain;
-  border-radius:20px;
+  object-position:center;
+  border-radius:0;
+  filter:none;
 }
 .profile-caption {
   display:flex;
